@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Video Production | A Locally Grow</title>
+    <link rel="stylesheet" href="../style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+</head>
+<body class="subpage">
+    <!-- Custom Cursor -->
+    <div class="cursor"></div>
+    <div class="cursor-follower"></div>
+
+    <!-- Theme Switcher -->
+    <div class="floating-theme-toggle">
+        <button class="theme-btn active" id="btn-dark">
+            <i class="fas fa-moon"></i>
+        </button>
+        <button class="theme-btn" id="btn-light">
+            <i class="fas fa-sun"></i>
+        </button>
+    </div>
+
+    <nav class="navbar sticky">
+        <div class="nav-container">
+            <a href="../index.html#services" class="nav-logo">
+                <i class="fas fa-arrow-left gold-text" style="font-size: 1.2rem; margin-right: 15px;"></i>
+                <span class="gold-text">A Locally</span> Grow
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html#services">Back to Home</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <header class="hero subpage-hero" style="height: 50vh;">
+        <div class="hero-content">
+            <h1 data-aos="fade-down">Video <span class="gold-text">Production</span></h1>
+            <p data-aos="fade-up">Professional cinematography, expert editing, and premium model shoots for high-impact brands.</p>
+        </div>
+    </header>
+
+    <section class="services" style="padding-top: 50px;">
+        <div class="services-grid" style="max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px;">
+            <!-- Video Shooting -->
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="100">
+                <i class="fas fa-video"></i>
+                <h3>Video Shooting</h3>
+                <p>Professional camera work using 4k cinema gear. We capture every detail with creative energy.</p>
+            </div>
+            <!-- Video Editing -->
+            <div class="service-card active" data-aos="zoom-in" data-aos-delay="200">
+                <i class="fas fa-sliders"></i>
+                <h3>Video Editing</h3>
+                <p>Advanced post-production, color grading, and dynamic motion graphics to make your content pop.</p>
+            </div>
+            <!-- Model Shoots -->
+            <div class="service-card" data-aos="zoom-in" data-aos-delay="300">
+                <i class="fas fa-camera-retro"></i>
+                <h3>Model Shoots</h3>
+                <p>High-end fashion and lifestyle shoots with professional models and studio lighting setups.</p>
+            </div>
+        </div>
+        
+    </section>
+
+    <footer class="main-footer">
+        <div class="footer-bottom">
+            <p>&copy; 2024 <span class="gold-text">A Locally Grow</span>. Video Production Suite.</p>
+        </div>
+    </footer>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({ duration: 1000, once: true });
+
+        // Theme Switcher Logic
+        const btnDark = document.getElementById('btn-dark');
+        const btnLight = document.getElementById('btn-light');
+        const body = document.body;
+        
+        function setTheme(theme) {
+            if (theme === 'light') {
+                body.classList.add('light-mode');
+                btnLight.classList.add('active');
+                btnDark.classList.remove('active');
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.classList.remove('light-mode');
+                btnDark.classList.add('active');
+                btnLight.classList.remove('active');
+                localStorage.setItem('theme', 'dark');
+            }
+            AOS.refresh();
+        }
+        
+        const savedTheme = localStorage.getItem('theme');
+        if (savedTheme === 'light') setTheme('light');
+        
+        btnDark.addEventListener('click', () => setTheme('dark'));
+        btnLight.addEventListener('click', () => setTheme('light'));
+
+        // Custom Cursor
+        const cursor = document.querySelector('.cursor');
+        const follower = document.querySelector('.cursor-follower');
+        
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+            
+            setTimeout(() => {
+                follower.style.left = e.clientX + 'px';
+                follower.style.top = e.clientY + 'px';
+            }, 80);
+        });
+
+        // Hover effect for links
+        const links = document.querySelectorAll('a, button, .service-card');
+        links.forEach(link => {
+            link.addEventListener('mouseenter', () => {
+                cursor.classList.add('active');
+                follower.classList.add('active');
+            });
+            link.addEventListener('mouseleave', () => {
+                cursor.classList.remove('active');
+                follower.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
